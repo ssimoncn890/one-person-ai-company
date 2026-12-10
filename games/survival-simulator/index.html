@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>打工人，熬过这个12月</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#FFF7E6;color:#2B2118;min-height:100vh}
+  .wrap{max-width:480px;margin:0 auto;padding:20px 18px 40px}
+  .tag{display:inline-block;background:#FF6B35;color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;letter-spacing:1px}
+  h1{font-size:28px;line-height:1.25;margin:12px 0 8px}
+  h1 span{color:#FF6B35}
+  .sub{font-size:14px;line-height:1.7;color:#6B5D4F}
+  .card{background:#fff;border:2px solid #2B2118;border-radius:18px;padding:20px;margin-top:18px;box-shadow:4px 4px 0 #2B2118}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
+  .stat{background:#fff;border:2px solid #2B2118;border-radius:12px;padding:10px 8px;text-align:center}
+  .stat .ico{font-size:20px}
+  .stat .name{font-size:12px;color:#6B5D4F;margin:4px 0 6px}
+  .stat .num{font-size:18px;font-weight:800}
+  .bar{height:8px;background:#F0E6D8;border-radius:99px;margin-top:6px;overflow:hidden}
+  .bar i{display:block;height:100%;background:#FF6B35;border-radius:99px;transition:width .4s}
+  .bar.low i{background:#E5484D}
+  .progress{font-size:12px;color:#6B5D4F;margin-top:14px}
+  .progress b{color:#FF6B35}
+  .scene-date{font-size:12px;color:#FF6B35;font-weight:700;letter-spacing:1px}
+  .scene-title{font-size:20px;line-height:1.4;margin:8px 0}
+  .scene-text{font-size:15px;line-height:1.8;color:#4A3F33}
+  .opt{display:block;width:100%;text-align:left;background:#FFF7E6;border:2px solid #2B2118;border-radius:14px;padding:14px;margin-top:12px;font-size:15px;line-height:1.5;cursor:pointer;font-family:inherit;color:#2B2118}
+  .opt:active{transform:translate(2px,2px);box-shadow:none}
+  .opt b{display:block;font-size:15px;margin-bottom:2px}
+  .opt small{color:#6B5D4F;font-size:13px}
+  .btn{display:block;width:100%;background:#FF6B35;color:#fff;border:2px solid #2B2118;border-radius:99px;padding:14px;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px;box-shadow:3px 3px 0 #2B2118;font-family:inherit}
+  .btn:active{transform:translate(2px,2px);box-shadow:none}
+  .btn.ghost{background:#fff;color:#2B2118}
+  .feedback{font-size:15px;line-height:1.8;color:#4A3F33}
+  .delta{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+  .delta span{background:#FFF7E6;border:1.5px solid #2B2118;border-radius:99px;padding:4px 10px;font-size:13px;font-weight:700}
+  .delta .up{color:#0E7A3D}.delta .down{color:#E5484D}
+  .ending-emoji{font-size:56px;text-align:center}
+  .ending-name{text-align:center;font-size:24px;font-weight:800;margin:10px 0 4px}
+  .ending-desc{font-size:15px;line-height:1.8;color:#4A3F33}
+  .ending-stats{text-align:center;font-size:13px;color:#6B5D4F;margin-top:12px;line-height:1.8}
+  .share-box{background:#FFF7E6;border:2px dashed #FF6B35;border-radius:12px;padding:12px;font-size:13px;line-height:1.7;margin-top:14px}
+  .fine{font-size:12px;line-height:1.7;color:#8A7D6D;margin-top:18px;text-align:center}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+
+  <!-- 开始页 -->
+  <div id="screen-start">
+    <span class="tag">12月限定 · 职场生存模拟</span>
+    <h1>打工人，<br>熬过这个<span>12</span>月</h1>
+    <p class="sub">从 12 月 1 日开始熬：年终述职、年会抽奖、年终奖小道消息、请年假被卡、跨年夜还在改 PPT。<br>你的三条命脉是 <b>精力 / 钱包 / 老板好感度</b>，每个选择都会动它们。熬到 12 月 31 日，看看你是哪种职场生存型人格。</p>
+    <div class="card">
+      <div style="font-weight:800">🎮 怎么玩</div>
+      <p class="sub" style="margin-top:8px">· 一共 9 个场景，约 3 分钟玩完<br>· 没有标准答案，选你真实会做的那个<br>· 结局可以截图发给同事，比比谁更惨</p>
+    </div>
+    <button class="btn" id="btn-start">▶ 开始熬 12 月</button>
+    <p class="fine">纯本地运行 · 不联网 · 不收集任何信息<br>娱乐向自我探索，不是心理测评</p>
+  </div>
+
+  <!-- 游戏页 -->
+  <div id="screen-game" class="hidden">
+    <div class="stats">
+      <div class="stat"><div class="ico">⚡</div><div class="name">精力</div><div class="num" id="v-energy">70</div><div class="bar" id="b-energy"><i style="width:70%"></i></div></div>
+      <div class="stat"><div class="ico">💰</div><div class="name">钱包</div><div class="num" id="v-money">60</div><div class="bar" id="b-money"><i style="width:60%"></i></div></div>
+      <div class="stat"><div class="ico">🫡</div><div class="name">老板好感</div><div class="num" id="v-boss">50</div><div class="bar" id="b-boss"><i style="width:50%"></i></div></div>
+    </div>
+    <p class="progress">第 <b id="step">1</b> / 9 个场景 · 12月进度 <b id="pct">11%</b></p>
+    <div class="card">
+      <div class="scene-date" id="scene-date"></div>
+      <div class="scene-title" id="scene-title"></div>
+      <p class="scene-text" id="scene-text"></p>
+      <div id="options"></div>
+    </div>
+  </div>
+
+  <!-- 反馈页 -->
+  <div id="screen-feedback" class="hidden">
+    <div class="card">
+      <div style="font-weight:800">这一回合…</div>
+      <p class="feedback" id="feedback-text" style="margin-top:10px"></p>
+      <div class="delta" id="feedback-delta"></div>
+    </div>
+    <button class="btn" id="btn-next">继续熬 →</button>
+  </div>
+
+  <!-- 结局页 -->
+  <div id="screen-end" class="hidden">
+    <span class="tag">熬到 12 月 31 日了</span>
+    <div class="card">
+      <div class="ending-emoji" id="end-emoji">🎄</div>
+      <div class="ending-name" id="end-name"></div>
+      <p class="ending-desc" id="end-desc"></p>
+      <p class="ending-stats" id="end-stats"></p>
+      <div class="share-box" id="share-text"></div>
+    </div>
+    <button class="btn" id="btn-copy">📋 复制我的结局，去发笔记</button>
+    <button class="btn ghost" id="btn-restart">↻ 重开一把，换个活法</button>
+    <p class="fine">截图结局页发小红书，@ 你的同事来挑战<br>娱乐向自我探索，不是心理测评，不构成任何建议</p>
+  </div>
+
+</div>
+<script src="./app.js"></script>
+</body>
+</html>
